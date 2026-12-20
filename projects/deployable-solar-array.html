@@ -32,7 +32,7 @@
       <h1>CubeSat Deployable Solar Array</h1>
       <p class="summary">
         Spring-loaded hinged solar panels for a 1U CubeSat. The panels have to stow inside
-        a 7 mm side envelope, deploy on their own once released, and target a peak power output of about 10 W.
+        a 7 mm side envelope, deploy on their own once released, and target a peak power output of 10.35 W.
       </p>
       <div class="meta">
         <div><span>Role</span>Mechanical design, CAD</div>
@@ -72,7 +72,6 @@
 
       <h2>The problem</h2>
       <p>
-        <!-- TODO: put this in your own words -->
         Our 1U CubeSat is a 10 x 10 x 11.35 cm box. Not only are we constrained for space allocation, but 
         we need to provide enough electricity to avionics, payloads, and attitude control that keeps the satellite from tumbling.
         We are only allocated 7 mm of stowed thickness, so we had to think about how to 
@@ -83,12 +82,17 @@
       <p>
         My teammates and I first explored a ROSA-inspired roll-out array, but realized it was 
         better suited to a future 3U mission. We settled on single fold-out panels that swing 90° on spring-loaded hinges, 
-        which in a Sun-synchronous orbit maximizes the power we get from each panel.      
+        so the cells face the sun in our planned orientation maximizes the power we get from each panel.      
       </p>
       <p>
         We use a burn-wire release mechanism that keeps the panels stowed until 
         they are in orbit. Once the burn wire is activated, the spring-loaded hinges have 
         nothing holding them back, and the panels swing open to their deployed position.
+      </p>
+      <p>
+        We use four 85mm x 90mm with two triple-junction cells (1.15 W per cell) per panel. The satellite also will have
+        one extra triple junction cell on the sun facing side of the satellite. These nine cells will provide us a peak
+        output of 10.35 W for the beginning of life with ideal pointing.
       </p>
 
       <!-- Interactive model: in Fusion, File → Share → Public Link, turn downloads OFF,
@@ -99,6 +103,33 @@
       -->
 
       <h2>Engineering decisions</h2>
+
+      <div class="decision">
+        <h3>Sizing the torsion spring</h3>
+        <p>
+          A larger spring (~141 N·mm/°, 11 mm coil) was proposed, but it would have made the hinge
+          ~12 mm thick against our 7 mm stowed envelope and put ~12 N·m on the panel, enough to slam
+          it into the stop and damage the cells or fasteners. I chose a 0.0628 N·mm/° spring
+          (McMaster 9271K79) with two per panel, keeping the stowed thickness at 6.9 mm. The weakest
+          point in the swing still has 7.5 N·mm of torque, so with a 3× margin, friction and the wire
+          harness can resist up to 2.5 N·mm. We'll measure the harness stiffness on the printed prototype.
+        </p>
+      </div>
+
+      <div class="decision">
+        <h3>Preventing cold welding</h3>
+        <p>
+          In a vacuum, cold welding occurs when clean surfaces of the same metal come into contact
+          and fuse together. For our satellite, this could mean the panel fuses to the hinge and never
+          deploys. To prevent this, I specified a 0.1 mm gap between the hinge and the panel so they
+          don't touch while stowed, and we plan on hard anodizing both as an extra precaution. For the
+          pin inside the hinge, I proposed using stainless steel instead of aluminum so the two parts
+          aren't the same metal. Since hard anodizing adds 0.025–0.05 mm of thickness, I sized the bore
+          up to 1.6 mm for the 1.5 mm pin. We'll also put MoS₂ dry lubricant on the bore and pin to
+          further prevent cold welding.
+        </p>
+      </div>
+
 
       <div class="decision">
         <h3>Thread engagement in a 1 mm panel</h3>
@@ -117,19 +148,6 @@
           in the 0.9 mm fixed leaf for the tips, which adds no stowed thickness. I moved the
           leaf geometry so those holes kept enough wall between them and the countersunk
           mounting holes.
-        </p>
-      </div>
-      
-      <div class="decision">
-        <h3>Sizing the torsion spring</h3>
-        <p>
-          A larger spring (~141 N·mm/°, 11 mm coil) was proposed, but it would have made the
-          hinge ~12 mm thick against our 7 mm stowed envelope and put ~12 N·m on the panel,
-          enough to slam it into the stop and damage the cells or fasteners. I chose a
-          0.0628 N·mm/° spring that fits the envelope and gives ~7.6 N·mm per panel at the
-          90° stop, well above the ~0.1 N·mm of pin friction. The remaining unknown is
-          wire-harness stiffness across the hinge, which we'll measure on the printed
-          prototype; adding a second spring per hinge is the fallback if the margin falls short.
         </p>
       </div>
 
@@ -154,8 +172,8 @@
       <h2>What's next</h2>
       <ul>
         <li>3D-printed hinge prototype to test deployment</li>
-        <li>Spring torque calculation with margin</li>
-        <li>Machining and Assembly</li>
+        <li>Measure harness stiffness and confirm torque margin</li>
+        <li>Machining and assembly</li>
       </ul>
 
       <a class="back" href="../index.html#projects">← All projects</a>
