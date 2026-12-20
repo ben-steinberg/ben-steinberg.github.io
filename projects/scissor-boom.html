@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Scissor-Boom Deployer — Ben</title>
+  <title>Scissor-Boom Deployer - Ben</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
@@ -25,11 +25,11 @@
     <div class="wrap">
       <div class="eyebrow">Personal project</div>
       <h1>Scissor-Boom Deployer</h1>
-      <p class="summary">A scissor-linkage boom that extends from a compact stowed package. Every link is jointed in Fusion, so the whole mechanism moves in CAD.</p>
+      <p class="summary">A scissor-linkage boom that extends from a compact stowed package to 3x its original length. </p>
       <div class="meta">
         <div><span>Role</span>Design, CAD</div>
         <div><span>Timeline</span>2026</div>
-        <div><span>Status</span>Basically done</div>
+        <div><span>Status</span>CAD Finished, Building in Progress</div>
       </div>
     </div>
   </header>
@@ -38,7 +38,7 @@
 
     <figure class="media">
       <video autoplay loop muted playsinline src="../assets/scissor-boom/scissor-moving.mp4"></video>
-      <figcaption>Full deployment: every link is jointed, so the whole boom moves in CAD.</figcaption>
+      <figcaption>Full Deployment.</figcaption>
     </figure>
 
     <div class="media-pair">
@@ -54,19 +54,59 @@
 
     <article>
       <h2>The problem</h2>
-      <p>TODO: what you were trying to do, and why it was hard.</p>
+      <p>A fold-out solar array works great for small satellites, but as the solar arrays become larger, 
+        fold-out arrays become more flimsy and less reliable to use. A scissor boom is able to stay rigid 
+        and extend much longer, still from a small stowed package. 
+      </p>
 
       <h2>Design</h2>
-      <p>TODO: how it works.</p>
+      <p>Each boom is a set of two links crossed together like an "X".
+        Booms are comprised of two links pinned together at the center. The top part 
+        of the first link is connected to a fixed block, and the bottom of the first link
+        is connected to a sliding block. As the sliding block gets closer to the top, 
+        the link wants to rotate, causing the boom to extend.  
+      </p>
 
       <h2>Engineering decisions</h2>
       <div class="decision">
-        <h3>TODO: a constraint you hit</h3>
-        <p>TODO: what you considered, what you picked, and why.</p>
+       <h3>Maximum and Minimum Extension</h3>
+          <p>The slider can't travel its full range. At the folded end, the panels start to collide,
+            so I used Fusion 360's interference detection to find the tightest clean position:
+            7.5 mm, with the scissor links at 75.6°. At the deployed end, the sliding blocks would
+            hit the fixed blocks at about 75 mm, but well before that the links get close to flat.
+            A nearly flat scissor has little depth to resist bending, so the boom sags, and each
+            millimeter of slider travel adds very little length. I stopped at 64.3 mm (15°),
+            which keeps the boom stiff while still extending it from about 100 mm to 310 mm (3x).</p>
+      </div>
+
+      <div class="decision">
+        <h3>Panel Connections</h3>
+        <p>The panels consist of a rectangular sheet in the middle, with 
+          two cylindrical components sandwiching them. These cylindrical components connect revolutely to 
+          a rod that is connected to the scissor boom, and the cylindrical components of two panels must both 
+          use the same rod to rotate. To allow for this, I made it operate as a hinge, where the cylinder was split 
+          into four components, two for each panel. I also gave 0.3 mm in between the two components to allow for 
+          tolerance and smooth rotation.
+        </p>
+      </div>
+
+      <div class="decision">
+        <h3>Wall Pin Holes and Footplate</h3>
+        <p> For future testing of this boom, I added holes where a pin through the bracket locks the slider at fixed angles. I measured the link angle at several slider positions and fit slider ≈ 84.96 − 80·sin θ, which I used to place each hole. 
+          Each link is 80 mm pin to pin, so the vertical gap between the fixed and sliding pins is
+          80·sin θ, and 84.96 mm is where the sliding block would sit if the links were perfectly flat.
+          Using this formula, I found the positions for the link angles at 75.6°, 60°, 45°, 30°, and 15° for testing.
+          To keep the boom from falling over, I added a 6 mm thick plate extending 100 mm forward to prevent tipping.
+        </p>
       </div>
 
       <h2>What I learned</h2>
-      <p>TODO</p>
+      <p>This assembly has more parts than I've ever worked with. With
+        16 links, 8 panels, and over 50 smaller components, I had to think 
+        critically about making sure my CAD wouldn't just look good online, but 
+        be able to function as an actual assembly. I'm also test printing a few links and panels
+        first to check fits before printing the full set. I'll update this section after
+        assembly with what held up and what didn't.  </p>
 
       <a class="back" href="../index.html#projects">← All projects</a>
     </article>
@@ -75,7 +115,6 @@
   <footer>
     <div class="wrap">
       <span>© 2026 Ben</span>
-      <span>Built by hand, hosted on GitHub Pages</span>
     </div>
   </footer>
 
