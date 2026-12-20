@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>V4 Engine Display Model — Ben</title>
+  <title>V4 Engine Display Model — Ben Steinberg</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
@@ -12,7 +12,7 @@
 
   <nav>
     <div class="wrap">
-      <a class="name" href="../index.html">Ben</a>
+      <a class="name" href="../index.html">Ben Steinberg</a>
       <ul>
         <li><a href="../index.html#projects">Projects</a></li>
         <li><a href="../index.html#about">About</a></li>
@@ -37,26 +37,43 @@
   <div class="wrap">
 
     <figure class="media">
-      <!-- Replace with: <img src="../assets/v4-engine/hero.png" alt="..."> -->
-      <div class="placeholder">RENDER: V4 cutaway</div>
-      <figcaption>TODO: caption</figcaption>
+      <video autoplay loop muted playsinline src="../assets/v4-engine/engine-hero-shot.mp4"></video>
+      <figcaption>Full assembly driven by the crank: four pistons in clear cylinders, flywheel and hand crank.</figcaption>
     </figure>
 
     <article>
       <h2>The problem</h2>
-      <p>TODO: what you were trying to do, and why it was hard.</p>
+      <p>I wanted to design a mechanism with a lot of linked moving parts and get every joint working fully in CAD before printing anything. A V4 is a good challenge for that: four pistons, two crank throws and two cylinder banks all have to move together from a single crank without anything colliding.</p>
 
       <h2>Design</h2>
-      <p>TODO: how it works.</p>
+      <p>The engine uses a standard slider-crank layout with a 20 mm bore and stroke, 40 mm connecting rods (about a 2:1 rod-to-stroke ratio) and a 90° V. Each crankpin is shared by two rods side by side, one for each bank, so the banks are staggered along the crank by one rod width. The second crank throw is offset 180° from the first. I built the whole model top-down from a parametric skeleton sketch, so changing the bore, stroke or V angle updates every part.</p>
+
+      <figure class="media">
+        <video autoplay loop muted playsinline src="../assets/v4-engine/engine-back-angle.mp4"></video>
+        <figcaption>Looking down the crankshaft: the 90° V, with each bank's two pistons moving opposite each other.</figcaption>
+      </figure>
 
       <h2>Engineering decisions</h2>
       <div class="decision">
-        <h3>TODO: a constraint you hit</h3>
-        <p>TODO: what you considered, what you picked, and why.</p>
+        <h3>Getting the joints to agree</h3>
+        <p>My first assembly kept locking up with joint conflicts. The fix was to joint each part to its own real geometry instead of to other moving parts, snap pins at their hole centers instead of their edges, and use cylindrical joints for the pistons so the rods could set their rotation. After that, all four cylinders drove cleanly from one crank joint.</p>
+      </div>
+      <div class="decision">
+        <h3>Piston height vs. crown thickness</h3>
+        <p>With the first piston height, the rod's small end left only about 1 mm of crown above the slot, which would be fragile to print. I made the piston taller (12 mm from wrist pin to crown) to get a thicker crown with clearance above the rod, and raised the deck height to match.</p>
+      </div>
+      <div class="decision">
+        <h3>Clearance in a V</h3>
+        <p>An interference check showed one bank's rod clipping the bottom of the opposite bank's cylinder as it swept past. I shortened the cylinders from the crank side until the rods cleared through a full rotation.</p>
       </div>
 
+      <figure class="media">
+        <video autoplay loop muted playsinline src="../assets/v4-engine/engine-top-shot.mp4"></video>
+        <figcaption>Top view of both throws and the flywheel.</figcaption>
+      </figure>
+
       <h2>What I learned</h2>
-      <p>TODO</p>
+      <p>Skeleton-based top-down design, and that most assembly problems come from how parts are referenced, not from the parts themselves. Next steps are a split crankcase with 608 bearing seats, printing and testing clearances, then adding a motor to measure drive torque and power across speeds.</p>
 
       <a class="back" href="../index.html#projects">← All projects</a>
     </article>
@@ -64,7 +81,7 @@
 
   <footer>
     <div class="wrap">
-      <span>© 2026 Ben</span>
+      <span>© 2026 Ben Steinberg</span>
       <span>Built by hand, hosted on GitHub Pages</span>
     </div>
   </footer>
