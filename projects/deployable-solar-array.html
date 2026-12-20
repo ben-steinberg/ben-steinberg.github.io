@@ -32,13 +32,12 @@
       <h1>CubeSat Deployable Solar Array</h1>
       <p class="summary">
         Spring-loaded hinged solar panels for a 1U CubeSat. The panels have to stow inside
-        a ~7 mm side envelope, deploy on their own once released, and stay clear of the
-        reaction wheels and magnetorquer inside the bus.
+        a 7 mm side envelope, deploy on their own once released, and target a peak power output of about 10 W.
       </p>
       <div class="meta">
         <div><span>Role</span>Mechanical design, CAD</div>
         <div><span>Tools</span>Fusion 360</div>
-        <div><span>Timeline</span>Fall 2026 – present</div>
+        <div><span>Timeline</span>September 2026 – present</div>
         <div><span>Status</span>Hinge prototype</div>
       </div>
     </div>
@@ -74,17 +73,22 @@
       <h2>The problem</h2>
       <p>
         <!-- TODO: put this in your own words -->
-        A 1U CubeSat doesn't have enough surface area for body-mounted cells to supply the
-        power the mission needs, so the panels have to fold out after deployment. The
-        dispenser leaves only about 7 mm of space on each side, so the panel, hinge,
-        fasteners and spring all have to fit in that thickness when stowed.
+        Our 1U CubeSat is a 10 x 10 x 11.35 cm box. Not only are we constrained for space allocation, but 
+        we need to provide enough electricity to avionics, payloads, and attitude control that keeps the satellite from tumbling.
+        We are only allocated 7 mm of stowed thickness, so we had to think about how to 
+        design panels that would deploy and provide sufficient wattage. 
       </p>
 
       <h2>Design</h2>
       <p>
-        Each panel mounts to the bus on a pair of torsion-spring hinges. A fixed leaf screws
-        to the bus wall; the moving leaf carries the panel. When the hold-down releases, the
-        preloaded spring swings the panel out to its deployed angle.
+        My teammates and I first explored a ROSA-inspired roll-out array, but realized it was 
+        better suited to a future 3U mission. We settled on single fold-out panels that swing 90° on spring-loaded hinges, 
+        which in a Sun-synchronous orbit maximizes the power we get from each panel.      
+      </p>
+      <p>
+        We use a burn-wire release mechanism that keeps the panels stowed until 
+        they are in orbit. Once the burn wire is activated, the spring-loaded hinges have 
+        nothing holding them back, and the panels swing open to their deployed position.
       </p>
 
       <!-- Interactive model: in Fusion, File → Share → Public Link, turn downloads OFF,
@@ -138,7 +142,7 @@
       <ul>
         <li>3D-printed hinge prototype to test deployment</li>
         <li>Spring torque calculation with margin</li>
-        <li>Hold-down and release design (burn wire vs. nitinol)</li>
+        <li>Machining and Assembly</li>
       </ul>
 
       <a class="back" href="../index.html#projects">← All projects</a>
