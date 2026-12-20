@@ -152,3 +152,14 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   .about, .media-pair { grid-template-columns: 1fr; }
   .hero { padding: 64px 0 48px; }
 }
+.thumb {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.thumb video,
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
