@@ -119,8 +119,13 @@ section h2 {
 
 .media { margin: 32px 0; }
 .media .placeholder { aspect-ratio: 16 / 9; height: auto; }
-.media figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
-.media-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.media figcaption,
+.figure-pair figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
+
+.figure-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0; }
+.figure-pair figure { margin: 0; }
+.figure-pair img, .figure-pair video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; }
+@media (max-width: 700px) { .figure-pair { grid-template-columns: 1fr; } }
 
 .embed { position: relative; aspect-ratio: 16 / 10; }
 .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
