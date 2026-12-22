@@ -163,3 +163,6 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   object-fit: cover;
   display: block;
 }
+.figure-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+.figure-pair img, .figure-pair video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; }
+@media (max-width: 700px) { .figure-pair { grid-template-columns: 1fr; } }
